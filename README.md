@@ -1,28 +1,37 @@
 # N3Na3b
 
-**An open-source intelligence (OSINT) and claim-verification workspace.**
+**A Shodan-assisted OSINT and claim-verification workspace.**
 
-N3Na3b is a research project for checking whether online claims are supported by reliable evidence. It helps researchers collect public information, compare sources, assess credibility, and publish transparent findings.
+N3Na3b helps researchers investigate public claims, organize open-source evidence, and review the internet-facing exposure of assets they own or are explicitly authorized to assess.
 
-> **Scope:** Lawful, ethical research using public and authorized sources only. This project does not provide access to stolen data, private accounts, credential dumps, or illicit marketplaces.
+## Project scope
 
-## Goals
+- Public-source OSINT and evidence-based claim verification.
+- Passive review of Shodan-indexed exposure for authorized assets.
+- Source provenance, timestamps, corroboration, and confidence tracking.
+- Reproducible reports that separate facts, assumptions, disputed claims, and unknowns.
 
-- Verify claims against multiple independent sources.
-- Preserve source links, publication dates, and evidence notes.
-- Distinguish confirmed facts, disputed claims, assumptions, and unknowns.
-- Record confidence levels and explain how conclusions were reached.
-- Support responsible OSINT workflows using public information.
-- Make findings reproducible and easy to review.
+> **Authorization boundary:** Use this project only with public information and systems you own or have written permission to assess. Shodan search results are observations, not permission to access a system. This project does not support exploitation, credential attacks, access-control bypass, doxxing, or acquisition of stolen/private data.
 
-## Core workflow
+## Shodan + OSINT workflow
 
-1. **Define a claim** — write a specific, testable statement.
-2. **Collect evidence** — use public websites, official records, research papers, and other authorized sources.
-3. **Evaluate sources** — check provenance, date, expertise, independence, and possible bias.
-4. **Cross-check** — seek independent corroboration and actively look for contradictions.
-5. **Assess** — label the result as *Supported*, *Partially supported*, *Unverified*, *Disputed*, or *False*.
-6. **Publish** — provide citations, limitations, and a concise explanation.
+1. **Define scope.** Record the organization or asset owner, written authorization, approved domains/IP ranges, and assessment window.
+2. **Search Shodan.** Use narrowly scoped queries for the authorized domain or network. Do not broaden searches to unrelated organizations or devices.
+3. **Review metadata.** Record the IP, port, observed service/banner, timestamp, and Shodan result URL. Avoid collecting payloads or attempting to log in.
+4. **Corroborate.** Compare observations with the owner's asset inventory, DNS records, certificate transparency data, and official documentation.
+5. **Validate carefully.** Confirm findings with the asset owner or through approved, non-invasive checks. A stale banner or indexed result is not proof of current exposure.
+6. **Report.** Describe evidence, uncertainty, potential impact, remediation suggestions, and the limits of the data.
+
+See [the Shodan and OSINT workflow](docs/SHODAN_OSINT_WORKFLOW.md) for safe query examples and a report template.
+
+## Claim-verification workflow
+
+1. **Define a claim** as a specific, testable statement.
+2. **Collect evidence** from public, authorized, and preferably primary sources.
+3. **Evaluate sources** for provenance, authority, recency, independence, context, and incentives.
+4. **Cross-check** with independent sources and actively seek contradictions.
+5. **Assess** as *Supported*, *Partially supported*, *Unverified*, *Disputed*, or *False*.
+6. **Publish** citations, confidence, limitations, and a concise explanation.
 
 ## Planned modules
 
@@ -31,15 +40,13 @@ N3Na3b is a research project for checking whether online claims are supported by
 | Claim Registry | Store claims, topics, and review status | Planned |
 | Source Manager | Track URLs, dates, authors, and source types | Planned |
 | Evidence Ledger | Link evidence to claims and conclusions | Planned |
+| Shodan Exposure Review | Organize authorized, passive exposure observations | Planned |
 | Credibility Assessment | Apply a transparent source-evaluation checklist | Planned |
-| OSINT Workspace | Organize research from public and authorized sources | Planned |
 | Reports | Export cited findings and confidence assessments | Planned |
 
 ## Source-evaluation checklist
 
-For every source, record:
-
-- **Provenance:** Who published it, and can the original be located?
+- **Provenance:** Can the original publisher and source be identified?
 - **Authority:** Does the author or organization have relevant expertise?
 - **Recency:** Is the information current enough for the claim?
 - **Corroboration:** Do independent sources support it?
@@ -51,32 +58,32 @@ A high number of reposts does not count as independent confirmation.
 
 ## Responsible use
 
-- Use only information that is public or that you are explicitly authorized to access.
+- Use only public information or information you are explicitly authorized to access.
+- Assess only assets you own or are authorized to assess.
 - Respect privacy, terms of service, copyright, and applicable laws.
-- Do not target, harass, dox, or attempt to identify private individuals.
+- Do not target, harass, doxx, or attempt to identify private individuals.
 - Do not access, buy, download, or redistribute stolen credentials or private datasets.
-- Do not bypass authentication, access controls, or technical restrictions.
+- Do not exploit services, bypass authentication, or evade access controls.
 - Minimize personal data in notes and reports; redact sensitive details.
 - Treat automated results as leads, not proof.
-
-### Shodan and internet-exposure research
-
-Shodan may be used only for lawful, non-invasive research into publicly indexed internet-facing assets. Focus on assets you own or are authorized to assess. Do not attempt exploitation, authentication bypass, disruption, or access to exposed data. Follow Shodan's terms and the relevant service owner's policies.
 
 ## Suggested report format
 
 ```text
-Claim:
+Assessment title:
+Scope and authorization:
+Date reviewed:
+Claim or asset:
 Assessment:
 Confidence:
-Date reviewed:
 
 Summary:
 Supporting evidence:
 Contradicting evidence:
-Sources:
+Observed services (authorized assets only):
+Sources and timestamps:
 Limitations:
-Next steps:
+Recommended remediation or next steps:
 ```
 
 ## Roadmap
@@ -84,6 +91,7 @@ Next steps:
 - [ ] Define a versioned claim and evidence data model
 - [ ] Build a simple claim registry
 - [ ] Add source capture and citation validation
+- [ ] Add an authorized-asset Shodan observation importer
 - [ ] Add an evidence timeline
 - [ ] Implement transparent confidence scoring
 - [ ] Create an exportable research report
@@ -95,7 +103,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submit
 
 ## Disclaimer
 
-N3Na3b is a research and documentation project, not an authoritative fact-checking body. Assessments may be incomplete or change when new evidence appears. Users are responsible for ensuring that their research complies with applicable laws and platform rules.
+N3Na3b is a research and documentation project, not an authoritative fact-checking body or a penetration-testing service. Shodan data may be delayed, incomplete, or inaccurate. Users are responsible for confirming authorization and complying with applicable laws and platform terms.
 
 ## License
 
