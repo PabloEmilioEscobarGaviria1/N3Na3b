@@ -99,4 +99,4 @@ N3Na3b is a research and documentation project, not an authoritative fact-checki
 
 ## License
 
-This project is released under the MIT License. See [LICENSE](LICENSE).
+This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See [LICENSE](LICENSE).
