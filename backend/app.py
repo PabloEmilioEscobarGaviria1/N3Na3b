@@ -23,7 +23,7 @@ class SourceRequest(BaseModel):
 
 def normalize(value: str) -> str:
     value=value.strip().lower()
-    if re.search(r"[\\s;|\"'`$(){}]", value): raise HTTPException(400, 'Invalid characters in scope.')
+    if any(ch.isspace() or ch in ';|' for ch in value): raise HTTPException(400, 'Invalid characters in scope.')
     try: return str(ipaddress.ip_network(value, strict=False))
     except ValueError: pass
     try: return str(ipaddress.ip_address(value))
