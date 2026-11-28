@@ -1,0 +1,9 @@
+services:
+  n3na3b:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SHODAN_API_KEY: ${SHODAN_API_KEY:-}
+      AUTHORIZED_SCOPES: ${AUTHORIZED_SCOPES:-}
+    restart: unless-stopped
