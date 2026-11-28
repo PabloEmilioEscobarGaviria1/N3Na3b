@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101722"><link rel="manifest" href="/manifest.webmanifest"><title>N3Na3b Intelligence Workspace</title><link rel="stylesheet" href="/styles.css"></head>
+<body><aside><div class="brand">◈ N3Na3b <small>INTELLIGENCE WORKSPACE</small></div><nav><a href="#overview">Overview</a><a href="#shodan">Shodan Explorer</a><a href="#claims">Claim Verification</a><a href="#sources">Source Ledger</a><a href="#reports">Reports</a></nav><small id="connection">Connecting to API…</small></aside>
+<main><header><div><small>RESEARCH CONSOLE / OPEN SOURCE INTELLIGENCE</small><h1>Intelligence dashboard</h1></div><span class="pill">PRIVATE WORKSPACE</span></header>
+<section id="overview"><div class="hero"><small>OPEN-SOURCE INTELLIGENCE</small><h2>Evidence before conclusions.</h2><p>Investigate public information, review authorized internet-facing assets, and turn observations into traceable findings.</p><a href="#shodan">Start an authorized review →</a></div><div class="stats"><article><small>API STATUS</small><strong id="api">Checking</strong></article><article><small>SHODAN ACCESS</small><strong id="shodan">Unknown</strong></article><article><small>AUTHORIZED SCOPE</small><strong id="scope">Unknown</strong></article></div><h2>Research modules</h2><div class="cards"><a href="#shodan"><b>◎ Shodan Explorer</b><p>Passive indexed metadata for authorized assets.</p></a><a href="#claims"><b>⌕ Claim Verification</b><p>Structure claims, sources, contradictions, and review steps.</p></a><a href="#sources"><b>▤ Source Ledger</b><p>Register source references and provenance notes.</p></a></div></section>
+<section id="shodan" class="hidden"><small>PASSIVE EXPOSURE RESEARCH</small><h2>Shodan Explorer</h2><p>Search only domains, IPs, or CIDRs configured in the server authorization allow-list. No active scanning is performed.</p><label>Authorized asset scope</label><input id="asset" placeholder="example.com or 203.0.113.0/24"><button id="search">Search Shodan</button><pre id="shodan-out">Results will appear here.</pre></section>
+<section id="claims" class="hidden"><small>EVIDENCE REVIEW</small><h2>Claim verification</h2><label>Testable claim</label><textarea id="claim" rows="4" placeholder="Write one specific, verifiable statement…"></textarea><label>HTTPS source URLs (one per line)</label><textarea id="claim-urls" rows="3"></textarea><button id="analyze">Create review plan</button><pre id="claim-out"></pre></section>
+<section id="sources" class="hidden"><small>PROVENANCE TRACKING</small><h2>Source ledger</h2><label>Source URL</label><input id="url" placeholder="https://example.org/report"><label>Research note</label><textarea id="note" rows="3"></textarea><button id="register">Register source</button><pre id="source-out"></pre></section>
+<section id="reports" class="hidden"><small>RESEARCH OUTPUT</small><h2>Report template</h2><pre id="template">Finding:
+Scope and authorization:
+Date reviewed:
+Assessment: Unverified / Supported / Partially supported / Disputed / False
+Confidence: Not assessed / Low / Medium / High
+
+Summary:
+Supporting evidence:
+Contradicting evidence:
+Sources and timestamps:
+Limitations:
+Recommended next steps:</pre><button id="copy">Copy report template</button></section>
+<footer>N3Na3b · Open-source research workspace · Use only public information and explicitly authorized assets.</footer></main><script src="/app.js"></script></body></html>
