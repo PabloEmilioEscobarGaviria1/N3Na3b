@@ -23,12 +23,12 @@ class SourceRequest(BaseModel):
 
 def normalize(value: str) -> str:
     value=value.strip().lower()
-    if not value or any(c in value for c in ' \\t\\n;|\\\"\\'`$(){}'): raise HTTPException(400,'Provide one exact hostname, IP, or CIDR.')
+    if re.search(r"[\\s;|\"'`$(){}]", value): raise HTTPException(400, 'Invalid characters in scope.')
     try: return str(ipaddress.ip_network(value, strict=False))
     except ValueError: pass
     try: return str(ipaddress.ip_address(value))
     except ValueError: pass
-    if not re.fullmatch(r'(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*',value): raise HTTPException(400,'Invalid hostname or network scope.')
+    if not re.fullmatch(r'(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*',value): raise HTTPException(400,'Invalid hostname or network scope.')
     return value
 
 def authorized(scope: str) -> bool:
