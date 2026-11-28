@@ -1,1 +1,1 @@
-{"name":"N3Na3b Intelligence Workspace","short_name":"N3Na3b","start_url":"/","display":"standalone","background_color":"#0b121b","theme_color":"#101722"}
+{"name":"N3Na3b Intelligence Workspace","short_name":"N3Na3b","description":"Authorized Shodan-assisted OSINT and claim verification","start_url":"/","display":"standalone","background_color":"#0b121b","theme_color":"#101722","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
