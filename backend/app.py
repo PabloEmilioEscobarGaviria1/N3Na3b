@@ -68,3 +68,8 @@ def inspect_source(body: SourceRequest):
     parsed=urlparse(str(body.url))
     if parsed.scheme!='https': raise HTTPException(400,'Only HTTPS source URLs are accepted.')
     return {'url':str(body.url),'host':parsed.hostname,'note':body.note,'status':'queued_for_manual_review','captured_at':datetime.now(timezone.utc).isoformat()}
+
+
+# Serve the responsive web/PWA client after API routes are registered.
+from fastapi.staticfiles import StaticFiles
+app.mount('/', StaticFiles(directory='web', html=True), name='web')
